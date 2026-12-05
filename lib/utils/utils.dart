@@ -29,7 +29,7 @@ class StorageKeys {
   static const iDefaultAccount = 'default-account';
   static const locale = 'locale';
 
-  static getDefaultStartTabKey(String platform) =>
+  static String getDefaultStartTabKey(String platform) =>
       'default-start-tab-$platform';
 }
 

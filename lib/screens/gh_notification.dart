@@ -1,5 +1,5 @@
 import 'package:antd_mobile/antd_mobile.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_gen/gen_l10n/S.dart';
 import 'package:flutter_vector_icons/flutter_vector_icons.dart';
@@ -23,7 +23,7 @@ class GhNotificationScreenState extends State<GhNotificationScreen> {
     final ns = await context.read<AuthModel>().ghClient.getJSON(
           '/notifications?all=${index == 2}&participating=${index == 1}',
           convert: (dynamic vs) =>
-              [for (var v in vs) GithubNotificationItem.fromJson(v)],
+              [for (final v in vs) GithubNotificationItem.fromJson(v)],
         );
     if (index == 0) {
       context.read<NotificationModel>().setCount(ns.length);

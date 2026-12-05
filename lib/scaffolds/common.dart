@@ -1,4 +1,4 @@
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:git_touch/models/theme.dart';
 import 'package:provider/provider.dart';
 

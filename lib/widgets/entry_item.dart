@@ -1,5 +1,5 @@
 import 'package:antd_mobile/antd_mobile.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:git_touch/utils/utils.dart';
 
 class EntryItem extends StatelessWidget {

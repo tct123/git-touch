@@ -1,5 +1,5 @@
 import 'package:antd_mobile/antd_mobile.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_gen/gen_l10n/S.dart';
 import 'package:flutter_vector_icons/flutter_vector_icons.dart';
@@ -137,7 +137,7 @@ class SettingsScreen extends StatelessWidget {
                         : AppLocalizations.of(context)!.followSystem),
                 onClick: () {
                   theme.showActions(context, [
-                    for (var t in [
+                    for (final t in [
                       Tuple2(AppLocalizations.of(context)!.followSystem,
                           AppBrightnessType.followSystem),
                       Tuple2(AppLocalizations.of(context)!.light,
@@ -170,7 +170,7 @@ class SettingsScreen extends StatelessWidget {
                     : AppLocalizations.of(context)!.webview),
                 onClick: () {
                   theme.showActions(context, [
-                    for (var t in [
+                    for (final t in [
                       Tuple2(AppLocalizations.of(context)!.flutter,
                           AppMarkdownType.flutter),
                       Tuple2(AppLocalizations.of(context)!.webview,

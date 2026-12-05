@@ -1,4 +1,4 @@
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:git_touch/utils/utils.dart';
 
 class ActionEntry extends StatelessWidget {
@@ -10,12 +10,11 @@ class ActionEntry extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return CupertinoButton(
-      minSize: 0,
       padding: EdgeInsets.zero,
       onPressed: () {
         if (onTap != null) onTap!();
         if (url != null) context.pushUrl(url!);
-      },
+      }, minimumSize: Size(0, 0),
       child: Icon(iconData, size: 22),
     );
   }

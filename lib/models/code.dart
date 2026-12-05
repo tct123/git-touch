@@ -69,7 +69,7 @@ class CodeModel with ChangeNotifier {
     notifyListeners();
   }
 
-  setTheme(String v) async {
+  Future<void> setTheme(String v) async {
     final prefs = await SharedPreferences.getInstance();
 
     await prefs.setString(StorageKeys.codeTheme, v);
@@ -79,7 +79,7 @@ class CodeModel with ChangeNotifier {
     notifyListeners();
   }
 
-  setThemeDark(String v) async {
+  Future<void> setThemeDark(String v) async {
     final prefs = await SharedPreferences.getInstance();
 
     await prefs.setString(StorageKeys.codeThemeDark, v);
@@ -89,7 +89,7 @@ class CodeModel with ChangeNotifier {
     notifyListeners();
   }
 
-  setFontSize(int v) async {
+  Future<void> setFontSize(int v) async {
     final prefs = await SharedPreferences.getInstance();
 
     await prefs.setInt(StorageKeys.iCodeFontSize, v);
@@ -99,7 +99,7 @@ class CodeModel with ChangeNotifier {
     notifyListeners();
   }
 
-  setFontFamily(String v) async {
+  Future<void> setFontFamily(String v) async {
     final prefs = await SharedPreferences.getInstance();
 
     await prefs.setString(StorageKeys.codeFontFamily, v);

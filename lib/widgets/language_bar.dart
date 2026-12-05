@@ -1,5 +1,5 @@
 import 'package:antd_mobile/antd_mobile.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:from_css_color/from_css_color.dart';
 import 'package:git_touch/utils/utils.dart';
 import 'package:github/github.dart' as github;
@@ -30,14 +30,13 @@ class LanguageBar extends StatelessWidget {
 
     return CupertinoButton(
       padding: EdgeInsets.zero,
-      minSize: 0,
       onPressed: () async {
         await AntPopup.show(
           context: context,
           closeOnMaskClick: true,
           builder: _buildPopup,
         );
-      },
+      }, minimumSize: Size(0, 0),
       child: Padding(
         padding: const EdgeInsets.all(_padding),
         child: ClipRRect(

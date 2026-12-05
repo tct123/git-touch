@@ -1,5 +1,5 @@
 import 'package:antd_mobile/antd_mobile.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_gen/gen_l10n/S.dart';
 import 'package:flutter_vector_icons/flutter_vector_icons.dart';
 import 'package:git_touch/models/auth.dart';
@@ -52,8 +52,8 @@ class _GlSearchScreenState extends State<GlSearchScreen> {
           .fetchGitlabWithPage('/search?scope=projects&search=$keyword');
       final users =
           await auth.fetchGitlabWithPage('/search?scope=users&search=$keyword');
-      _projects = [for (var v in projects.data) GitlabProject.fromJson(v)];
-      _users = [for (var v in users.data) GitlabUser.fromJson(v)];
+      _projects = [for (final v in projects.data) GitlabProject.fromJson(v)];
+      _users = [for (final v in users.data) GitlabUser.fromJson(v)];
     } finally {
       setState(() {
         _loading = false;
@@ -61,7 +61,7 @@ class _GlSearchScreenState extends State<GlSearchScreen> {
     }
   }
 
-  _onTabSwitch(int? index) {
+  void _onTabSwitch(int? index) {
     setState(() {
       _activeTab = index;
     });
@@ -132,9 +132,9 @@ class _GlSearchScreenState extends State<GlSearchScreen> {
             if (_loading)
               const Loading()
             else if (_activeTab == 0)
-              ..._projects.map(_buildItem).toList()
+              ..._projects.map(_buildItem)
             else
-              ..._users.map(_buildItem).toList(),
+              ..._users.map(_buildItem),
           ],
         ),
       ),

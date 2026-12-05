@@ -1,6 +1,6 @@
 import 'package:antd_mobile/antd_mobile.dart';
 import 'package:filesize/filesize.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_gen/gen_l10n/S.dart';
 import 'package:flutter_vector_icons/flutter_vector_icons.dart';
@@ -70,7 +70,7 @@ class GlProjectScreen extends StatelessWidget {
         final branches = await auth
             .fetchGitlab('/projects/$id/repository/branches')
             .then((v) {
-          return [for (var branch in v) GitlabBranch.fromJson(branch)];
+          return [for (final branch in v) GitlabBranch.fromJson(branch)];
         });
 
         return Tuple5(p, langFuture, memberCountFuture, readmeData, branches);
@@ -149,7 +149,7 @@ class GlProjectScreen extends StatelessWidget {
                   ]);
                 } else {
                   return LanguageBar([
-                    for (var e in data.entries)
+                    for (final e in data.entries)
                       LanguageBarItem(name: e.key, ratio: e.value / 100)
                   ]);
                 }

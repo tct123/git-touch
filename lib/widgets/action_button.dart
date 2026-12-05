@@ -1,4 +1,4 @@
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_vector_icons/flutter_vector_icons.dart';
 import 'package:git_touch/models/theme.dart';
 import 'package:git_touch/utils/utils.dart';
@@ -51,11 +51,10 @@ class ActionButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Provider.of<ThemeModel>(context);
     return CupertinoButton(
-      minSize: 0,
       padding: EdgeInsets.zero,
       onPressed: () async {
         await theme.showActions(context, items);
-      },
+      }, minimumSize: Size(0, 0),
       child: Icon(iconData, size: 22),
     );
   }

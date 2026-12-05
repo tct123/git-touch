@@ -1,4 +1,4 @@
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_gen/gen_l10n/S.dart';
 import 'package:git_touch/models/auth.dart';
@@ -35,7 +35,7 @@ class GeFilesScreen extends StatelessWidget {
               '/repos/$owner/$name/pulls/$pullNumber/files?page=$page',
             )
             .then((v) {
-          return [for (var file in v.data) GiteePullFile.fromJson(file)];
+          return [for (final file in v.data) GiteePullFile.fromJson(file)];
         });
         return ListPayload(
           cursor: page + 1,

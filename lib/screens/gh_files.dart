@@ -1,4 +1,4 @@
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_gen/gen_l10n/S.dart';
 import 'package:git_touch/models/auth.dart';
@@ -34,7 +34,7 @@ class GhFilesScreen extends StatelessWidget {
             .ghClient
             .getJSON<List, List<GithubFilesItem>>(
               '/repos/$owner/$name/pulls/$pullNumber/files?page=$page',
-              convert: (vs) => [for (var v in vs) GithubFilesItem.fromJson(v)],
+              convert: (vs) => [for (final v in vs) GithubFilesItem.fromJson(v)],
             );
         return ListPayload(
           cursor: page + 1,

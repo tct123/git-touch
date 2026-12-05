@@ -1,5 +1,5 @@
 import 'package:antd_mobile/antd_mobile.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_gen/gen_l10n/S.dart';
 import 'package:flutter_vector_icons/flutter_vector_icons.dart';
 import 'package:git_touch/models/auth.dart';
@@ -49,15 +49,15 @@ class _GeSearchScreenState extends State<GeSearchScreen> {
       final auth = context.read<AuthModel>();
       final searchRepositories =
           await auth.fetchGitee('/search/repositories?q=$keyword').then((v) {
-        return [for (var repo in v) GiteeRepo.fromJson(repo)];
+        return [for (final repo in v) GiteeRepo.fromJson(repo)];
       });
       final searchUsers =
           await auth.fetchGitee('/search/users?q=$keyword').then((v) {
-        return [for (var user in v) GiteeUser.fromJson(user)];
+        return [for (final user in v) GiteeUser.fromJson(user)];
       });
       final searchIssues =
           await auth.fetchGitee('/search/issues?q=$keyword').then((v) {
-        return [for (var issue in v) GiteeIssue.fromJson(issue)];
+        return [for (final issue in v) GiteeIssue.fromJson(issue)];
       });
 
       _payloads[0] = searchRepositories;
@@ -70,7 +70,7 @@ class _GeSearchScreenState extends State<GeSearchScreen> {
     }
   }
 
-  _onTabSwitch(int? index) {
+  void _onTabSwitch(int? index) {
     setState(() {
       _activeTab = index;
     });
@@ -156,7 +156,7 @@ class _GeSearchScreenState extends State<GeSearchScreen> {
             if (_loading)
               const Loading()
             else
-              ..._payloads[_activeTab!].map(_buildItem).toList(),
+              ..._payloads[_activeTab!].map(_buildItem),
           ],
         ),
       ),

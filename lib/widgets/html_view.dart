@@ -21,7 +21,7 @@ class _HtmlViewState extends State<HtmlView> {
   late WebViewController controller;
   var loaded = false;
 
-  updateHeight() async {
+  Future<void> updateHeight() async {
     final value = await controller
         .runJavascriptReturningResult('document.documentElement.scrollHeight;');
     // print(value);

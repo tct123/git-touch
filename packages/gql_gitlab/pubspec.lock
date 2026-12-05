@@ -74,7 +74,7 @@ packages:
     source: hosted
     version: "2.16.2"
   built_collection:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: built_collection
       sha256: "44922ecebd8e3d0cef743dadd3b54df4e87e2a4c52a29465a1872aa9e192caa8"
@@ -82,7 +82,7 @@ packages:
     source: hosted
     version: "5.1.2"
   built_value:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: built_value
       sha256: c909bcf7b192256e8dc710efb11df369fdf069aa4f0615f49371d00eb0d7679f
@@ -146,7 +146,7 @@ packages:
     source: hosted
     version: "3.1.14"
   ferry_exec:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: ferry_exec
       sha256: f7fead110937ef05031d7f81d476a65c0a813193865f027d86ee3c89c21b755c
@@ -186,7 +186,7 @@ packages:
     source: hosted
     version: "2.2.0"
   gql:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: gql
       sha256: "67c32325eb55c15f526f0f5e7d8b38a463dbff2ec3c2e046be4a1a95f0dc93d1"
@@ -194,7 +194,7 @@ packages:
     source: hosted
     version: "1.0.1"
   gql_code_builder:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: gql_code_builder
       sha256: "2fdbe5267a50bc8199202087b83d4ec0ccaa451cfeb59ae7e54233734a7c1721"
@@ -210,7 +210,7 @@ packages:
     source: hosted
     version: "0.1.0+1"
   gql_exec:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: gql_exec
       sha256: "394944626fae900f1d34343ecf2d62e44eb984826189c8979d305f0ae5846e38"

@@ -1,4 +1,4 @@
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:git_touch/utils/utils.dart';
 
 class LinkWidget extends StatelessWidget {
@@ -14,12 +14,11 @@ class LinkWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final Widget w = CupertinoButton(
-      minSize: 0,
       padding: EdgeInsets.zero,
       onPressed: () async {
         if (onTap != null) onTap!();
         if (url != null) context.pushUrl(url!);
-      },
+      }, minimumSize: Size(0, 0),
       child: child,
     );
     return w;

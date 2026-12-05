@@ -1,4 +1,4 @@
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_gen/gen_l10n/S.dart';
 import 'package:git_touch/models/auth.dart';
@@ -30,7 +30,7 @@ class GhGistsScreen extends StatelessWidget {
         );
       },
       itemBuilder: (v) {
-        final filenames = [for (var file in v.files!) file.name];
+        final filenames = [for (final file in v.files!) file.name];
         // TODO: add gist comments
         return GistsItem(
           description: v.description,

@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:antd_mobile/antd_mobile.dart';
 import 'package:fimber/fimber.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_gen/gen_l10n/S.dart';
 import 'package:git_touch/utils/utils.dart';
@@ -192,7 +192,7 @@ class ThemeModel with ChangeNotifier {
   static Timer? _debounce;
   String? _selectedItem;
 
-  showPicker(BuildContext context, PickerGroupItem<String?> groupItem) async {
+  Future<void> showPicker(BuildContext context, PickerGroupItem<String?> groupItem) async {
     await AntPopup.show(
       context: context,
       closeOnMaskClick: true,
@@ -262,7 +262,7 @@ class ThemeModel with ChangeNotifier {
                   }
                 },
                 children: <Widget>[
-                  for (var v in groupItem.items)
+                  for (final v in groupItem.items)
                     Text(v.text!,
                         style:
                             TextStyle(color: AntTheme.of(context).colorText)),
@@ -275,7 +275,7 @@ class ThemeModel with ChangeNotifier {
     );
   }
 
-  showActions(BuildContext context, List<ActionItem> actionItems) async {
+  Future<void> showActions(BuildContext context, List<ActionItem> actionItems) async {
     await AntActionSheet.show(
       context: context,
       extra: const Text('Actions'),

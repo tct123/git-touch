@@ -26,7 +26,7 @@ class NotificationModel with ChangeNotifier {
   int _count = 0;
   int get count => _count;
 
-  setCount(int v) {
+  void setCount(int v) {
     _count = v;
     notifyListeners();
   }

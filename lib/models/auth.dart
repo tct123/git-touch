@@ -3,7 +3,7 @@ import 'dart:convert';
 
 import 'package:ferry/ferry.dart';
 import 'package:fimber/fimber.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter/widgets.dart';
 import 'package:git_touch/models/account.dart';
 import 'package:git_touch/models/bitbucket.dart';
@@ -65,14 +65,14 @@ class AuthModel with ChangeNotifier {
 
   String get token => activeAccount!.token;
 
-  _addAccount(Account account) async {
+  Future<void> _addAccount(Account account) async {
     _accounts = [...accounts!, account];
     // Save
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(StorageKeys.accounts, json.encode(_accounts));
   }
 
-  removeAccount(int index) async {
+  Future<void> removeAccount(int index) async {
     if (activeAccountIndex == index) {
       activeAccountIndex = null;
     }
@@ -649,12 +649,12 @@ class AuthModel with ChangeNotifier {
   }
 
   var rootKey = UniqueKey();
-  reloadApp() {
+  void reloadApp() {
     rootKey = UniqueKey();
     notifyListeners();
   }
 
-  setActiveAccountAndReload(int index) async {
+  Future<void> setActiveAccountAndReload(int index) async {
     // https://stackoverflow.com/a/50116077
     rootKey = UniqueKey();
     activeAccountIndex = index;

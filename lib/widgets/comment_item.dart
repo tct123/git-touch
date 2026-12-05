@@ -1,5 +1,4 @@
 import 'package:antd_mobile/antd_mobile.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_vector_icons/flutter_vector_icons.dart';
 import 'package:git_touch/models/auth.dart';
@@ -91,7 +90,7 @@ class GhEmojiAction extends StatefulWidget {
 }
 
 class _GhEmojiActionState extends State<GhEmojiAction> {
-  _onReaction(EmojiPayload item) async {
+  Future<void> _onReaction(EmojiPayload item) async {
     final op = item.reacted ? 'remove' : 'add';
 
     await context.read<AuthModel>().query('''

@@ -1,5 +1,5 @@
 import 'package:antd_mobile/antd_mobile.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_gen/gen_l10n/S.dart';
 import 'package:git_touch/models/auth.dart';
@@ -23,7 +23,7 @@ class GeContributorsScreen extends StatelessWidget {
             .fetchGiteeWithPage('/repos/$owner/$name/contributors')
             .then((v) {
           return [
-            for (var contributor in v.data)
+            for (final contributor in v.data)
               GiteeContributor.fromJson(contributor)
           ];
         });

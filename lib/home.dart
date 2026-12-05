@@ -1,5 +1,5 @@
 import 'package:antd_mobile/antd_mobile.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_gen/gen_l10n/S.dart';
 import 'package:flutter_vector_icons/flutter_vector_icons.dart';
 import 'package:git_touch/models/auth.dart';
@@ -71,7 +71,7 @@ class _HomeState extends State<Home> {
     });
   }
 
-  _buildScreen(int index) {
+  Widget _buildScreen(int index) {
     // print(Localizations.localeOf(context).toString());
     // return GlProjectScreen(32221);
     // return GhIssuesScreen('flutter', 'flutter', isPullRequest: true);

@@ -17,10 +17,10 @@ void main() {
     });
 
     test('owner, name are not null', () {
-      items!.forEach((item) {
+      for (final item in items!) {
         expect(item.author, isNotNull);
         expect(item.name, isNotNull);
-      });
+      }
     });
 
     test('star and fork count', () {
@@ -34,14 +34,14 @@ void main() {
     });
 
     test('language color', () {
-      items!.forEach((item) {
+      for (final item in items!) {
         if (item.languageColor != null) {
           expect(
             RegExp(r'#[0-9a-fA-F]{3,6}').hasMatch(item.languageColor!),
             isTrue,
           );
         }
-      });
+      }
     });
   });
 
