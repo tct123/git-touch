@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:git_touch/l10n/S.dart';
 import 'package:flutter_highlight/flutter_highlight.dart';
