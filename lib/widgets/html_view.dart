@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:convert';
-
 import 'package:flutter/widgets.dart';
 import 'package:git_touch/utils/utils.dart';
 import 'package:webview_flutter/webview_flutter.dart';
@@ -23,7 +22,7 @@ class _HtmlViewState extends State<HtmlView> {
 
   Future<void> updateHeight() async {
     final value = await controller
-        .runJavascriptReturningResult('document.documentElement.scrollHeight;');
+        .runJavaScriptReturningResult('document.documentElement.scrollHeight;');
     // print(value);
     if (mounted) {
       setState(() {
@@ -50,7 +49,7 @@ class _HtmlViewState extends State<HtmlView> {
           1, // must be integer(android). 0 would return the wrong height on page finished.
       child: WebView(
         initialUrl: uri.toString(),
-        javascriptMode: JavascriptMode.unrestricted,
+        javascriptMode: JavaScriptMode.unrestricted,
         onWebViewCreated: (c) async {
           controller = c;
           timer = Timer.periodic(const Duration(milliseconds: 1000), (t) {
