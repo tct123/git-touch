@@ -46,5 +46,13 @@ analyzer:
     # TODO:
     unused_element: false
     override_on_non_overriding_member: false
+  exclude:
+    - build/**
+    - android/**
+    - ios/**
+    - web/**
+    - windows/**
+    - macos/**
+    - linux/**
 # Additional information about this file can be found at
 # https://dart.dev/guides/language/analysis-options

@@ -8,7 +8,7 @@
 PRODUCT_NAME = git_touch
 
 // The application's bundle identifier
-PRODUCT_BUNDLE_IDENTIFIER = io.github.pd4d10.gitTouch
+PRODUCT_BUNDLE_IDENTIFIER = com.example.gitTouch
 
 // The copyright displayed in application information
-PRODUCT_COPYRIGHT = Copyright © 2022 io.github.pd4d10. All rights reserved.
+PRODUCT_COPYRIGHT = Copyright © 2026 com.example. All rights reserved.
